@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flash boom</title>
+    <style>
+        
+        /* 3D Dragen */
+        #DDDR
+        {
+            position: absolute;
+            z-index: 1;
+            width: 100vw;
+            height: 100vh;
+            background:red;
+            animation:myfirst 0.083s;
+            animation-iteration-count:infinite;
+            visibility: hidden;
+        }
+        @keyframes myfirst
+        {
+            from {background:red;}
+            to {background:skyblue;}
+        } 
+
+        button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: auto;
+            height: auto;
+            background-color: pink;
+            cursor: pointer;
+            font-size: xx-small;
+            z-index: 108;
+        }
+        </style>
+</head>
+<body>
+    <div style="background-color: pink; z-index: 11;width: 100vw; height: 100vh;">
+        <button id="clickme-btn">Click me!</button>
+        <div id="DDDR"></div>
+    </div>
+    
+    <script>
+        const DDDdragen = document.getElementById("DDDR");
+        const clickmeBtn = document.getElementById("clickme-btn");
+
+        clickmeBtn.addEventListener("click", function() {
+            DDDdragen.style.zIndex = "9999";
+            DDDdragen.style.visibility = "visible";
+            DDDdragen.classList.toggle("active");
+        });
+
+    </script>
+</body>
+</html>
